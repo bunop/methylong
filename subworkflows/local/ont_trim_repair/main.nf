@@ -48,11 +48,11 @@ workflow ONT_TRIM_REPAIR {
 
         versions = versions.mix(SAMTOOLS_RESET.out.versions.first())
 
-        SAMTOOLS_SORT(ch_reset_bam, [[],[]], 'bai')
+        SAMTOOLS_SORT(ch_reset_bam, [[],[]], params.bam_index_extension)
 
     } else {
 
-        SAMTOOLS_SORT(ch_sort_in, [[],[]], 'bai')
+        SAMTOOLS_SORT(ch_sort_in, [[],[]], params.bam_index_extension)
 
     }
 

@@ -266,6 +266,11 @@
                 "m6a": {
                     "type": "boolean",
                     "description": "Indicate if pileup m6a motif"
+                },
+                "bam_index_extension": {
+                    "type": "string",
+                    "description": "BAM index file extension. Default is .bai, specify .csi to switch to CSI index.",
+                    "default": "bai"
                 }
             },
             "fa_icon": "fab fa-buffer"

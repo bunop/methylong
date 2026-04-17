@@ -37,7 +37,7 @@ workflow ONT_ALIGN {
         ONT_MINIMAP2_INDEX(ch_mini_in.ref_in)
         ONT_MINIMAP2_INDEX.out.index.set { ch_mini_index }
 
-        ONT_MINIMAP2_ALIGN(ch_mini_in.bam_in, ch_mini_index, "bam_format", "bai", [], [])
+        ONT_MINIMAP2_ALIGN(ch_mini_in.bam_in, ch_mini_index, "bam_format", params.bam_index_extension, [], [])
         versions = versions.mix(ONT_MINIMAP2_ALIGN.out.versions.first())
 
         ONT_MINIMAP2_ALIGN.out.bam
