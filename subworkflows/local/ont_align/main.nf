@@ -7,6 +7,7 @@
 
 include { DORADO_ALIGNER                       } from '../../../modules/local/dorado/aligner/main'
 include { SAMTOOLS_RESET                       } from '../../../modules/local/samtools/reset/main'
+include { MINIMAP2_INDEX as ONT_MINIMAP2_INDEX } from '../../../modules/nf-core/minimap2/index/main'
 include { MINIMAP2_ALIGN as ONT_MINIMAP2_ALIGN } from '../../../modules/nf-core/minimap2/align/main'
 include { SAMTOOLS_FLAGSTAT                    } from '../../../modules/nf-core/samtools/flagstat/main'
 
@@ -32,8 +33,11 @@ workflow ONT_ALIGN {
         .set { ch_mini_in }
 
     if (params.ont_aligner == "minimap2") {
+        // create index and Set the index output to be used as input for alignment
+        ONT_MINIMAP2_INDEX(ch_mini_in.ref_in)
+        ONT_MINIMAP2_INDEX.out.index.set { ch_mini_index }
 
-        ONT_MINIMAP2_ALIGN(ch_mini_in.bam_in, ch_mini_in.ref_in, "bam_format", "bai", [], [])
+        ONT_MINIMAP2_ALIGN(ch_mini_in.bam_in, ch_mini_index, "bam_format", "bai", [], [])
         versions = versions.mix(ONT_MINIMAP2_ALIGN.out.versions.first())
 
         ONT_MINIMAP2_ALIGN.out.bam
